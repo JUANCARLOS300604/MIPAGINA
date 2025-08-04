@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación - Juan Carlos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-bg: linear-gradient(120deg, #6dd5ed 0%, #2193b0 100%);
+            --card-bg: #fff;
+            --accent: #2193b0;
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            --radius: 1.5rem;
+            --transition: 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: var(--main-bg);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 370px;
+            max-width: 90vw;
+            padding: 2.5rem 2rem 2rem 2rem;
+            text-align: center;
+            animation: slideIn 1s;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes slideIn {
+            from {transform: translateY(-60px) scale(0.9); opacity: 0;}
+            to   {transform: translateY(0) scale(1); opacity: 1;}
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #e0f7fa;
+            box-shadow: 0 4px 24px rgba(33,147,176,0.2);
+            margin-bottom: 1.5rem;
+            transition: transform 0.4s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        .profile-pic:hover {
+            transform: scale(1.08) rotate(-4deg);
+        }
+        h1 {
+            margin: 0.3em 0 0.2em 0;
+            font-size: 2.1rem;
+            color: #222;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .career {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1em;
+            letter-spacing: 1px;
+            animation: fadeIn 2s 0.5s backwards;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to   {opacity: 1; transform: translateY(0);}
+        }
+        .desc {
+            font-size: 1rem;
+            color: #444;
+            margin-bottom: 2em;
+            line-height: 1.6;
+            animation: fadeIn 2s 1s backwards;
+        }
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            padding: 0.7em 2em;
+            border-radius: 999px;
+            box-shadow: 0 2px 12px rgba(33,147,176,0.14);
+            transition: background 0.3s, transform 0.3s;
+            font-size: 1.05rem;
+            margin-top: 0.5em;
+            letter-spacing: 1px;
+            animation: fadeIn 2s 1.3s backwards;
+        }
+        .btn:hover {
+            background: #6dd5ed;
+            color: var(--accent);
+            transform: translateY(-3px) scale(1.04);
+        }
+        /* Floating bubbles animation */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+            z-index: 0;
+            background: linear-gradient(135deg, #6dd5ed99, #2193b099);
+            animation: floatBubble 8s infinite alternate;
+        }
+        .bubble1 { width: 80px; height: 80px; top: -40px; left: -30px; animation-delay: 0s;}
+        .bubble2 { width: 40px; height: 40px; bottom: 20px; right: -16px; animation-delay: 2s;}
+        .bubble3 { width: 25px; height: 25px; bottom: 40px; left: 15px; animation-delay: 3s;}
+        .bubble4 { width: 60px; height: 60px; top: 120px; right: -25px; animation-delay: 1s;}
+        @keyframes floatBubble {
+            0%{ transform: translateY(0) scale(1);}
+            100%{ transform: translateY(-40px) scale(1.12);}
+        }
+        @media (max-width: 450px) {
+            .card { padding: 1.5rem 0.5rem 1.5rem 0.5rem;}
+            h1 {font-size: 1.45rem;}
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Animated bubbles (decorative) -->
+        <div class="bubble bubble1"></div>
+        <div class="bubble bubble2"></div>
+        <div class="bubble bubble3"></div>
+        <div class="bubble bubble4"></div>
+        <!-- Cambia la foto aquí, puedes usar una URL de avatar o la tuya propia -->
+        <img class="profile-pic" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de Juan Carlos">
+        <h1>Juan Carlos</h1>
+        <div class="career">Estudiante de Computación e Informática</div>
+        <div class="desc">
+            ¡Hola! Soy Juan Carlos, estudio la carrera de Computación e Informática en el Instituto Computron.<br>
+            Me apasiona la tecnología, el desarrollo de software y siempre busco aprender cosas nuevas que me ayuden a crecer profesionalmente.<br>
+            Bienvenido a mi presentación personal.
+        </div>
+        <a class="btn" href="mailto:juan.carlos@email.com">Contáctame</a>
+    </div>
+</body>
+</html>
